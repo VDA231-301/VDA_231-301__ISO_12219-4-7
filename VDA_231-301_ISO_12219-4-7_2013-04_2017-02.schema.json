@@ -1,0 +1,5350 @@
+{
+  "$id": "https://vda231-301.github.io/schemas/ISO_12219-4-7/VDA_231-301_ISO_12219-4-7_2013-04_2017-02_v0.1.0.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VDA 231-301 TestReport JSON schema for ISO 12219-4:2013 and ISO 12219-7:2017",
+  "description": "DRAFT v0.1.0 for PG review. Combined subschema: a report validates only if it contains a small chamber test (ISO 12219-4) and an odour determination (ISO 12219-7). Units use the generic Unit character set (e.g. µg*m^-3).",
+  "allOf": [
+    {
+      "$ref": "https://vda231-301.github.io/schemas/generic/VDA_231-301_generic_v3.0.0.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "Topics": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "$ref": "#/$defs/ISO12219-4.TestSeries"
+              }
+            },
+            {
+              "contains": {
+                "$ref": "#/$defs/ISO12219-7.TestSeries"
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "Topics"
+      ]
+    }
+  ],
+  "$defs": {
+    "ISO12219.CASNumber": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{1,6}-[0-9]{2}-[0-9]$",
+      "description": "CAS registry number without leading/trailing whitespace. Use verified sources, not copies from tables in the standard."
+    },
+    "ISO12219.NullRequiresLimitOfDetermination": {
+      "description": "Value null means: measured, result below the limit of determination. LimitOfDetermination is then mandatory. Substances not measured are omitted.",
+      "if": {
+        "properties": {
+          "Value": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "Value"
+        ]
+      },
+      "then": {
+        "required": [
+          "LimitOfDetermination"
+        ]
+      }
+    },
+    "ISO12219-4.TargetSubstancePoint": {
+      "type": "object",
+      "description": "One target substance result. Concentration is mandatory per substance; an area-specific emission rate may be added as a separate point with the same CAS key.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ISO12219.NullRequiresLimitOfDetermination"
+        }
+      ],
+      "properties": {
+        "_type": {
+          "const": "SingleResultPoint"
+        },
+        "Property": {
+          "enum": [
+            "Concentration",
+            "Area specific emission rate"
+          ]
+        },
+        "Unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "BusinessKeys": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "Name": {
+                    "const": "CAS registry number"
+                  },
+                  "Value": {
+                    "$ref": "#/$defs/ISO12219.CASNumber"
+                  }
+                },
+                "required": [
+                  "Name",
+                  "Value"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "Name": {
+                    "const": "Substance name"
+                  }
+                },
+                "required": [
+                  "Name",
+                  "Value"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "_id",
+        "_type",
+        "Property",
+        "Unit",
+        "Value",
+        "BusinessKeys"
+      ],
+      "if": {
+        "properties": {
+          "Property": {
+            "const": "Concentration"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "Unit": {
+            "const": "µg*m^-3"
+          }
+        }
+      }
+    },
+    "ISO12219-4.SamplingParameters": {
+      "type": "object",
+      "description": "Per air sample (tube/cartridge): volume, flow, duration, sorbent, analysis date.",
+      "properties": {
+        "Attributes": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "Property": {
+                    "const": "Sampling volume"
+                  },
+                  "Unit": {
+                    "const": "NL"
+                  }
+                },
+                "required": [
+                  "Property",
+                  "Value",
+                  "Unit"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "Property": {
+                    "const": "Sampling flow"
+                  },
+                  "Unit": {
+                    "const": "NL/min"
+                  }
+                },
+                "required": [
+                  "Property",
+                  "Value",
+                  "Unit"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "Property": {
+                    "const": "Sampling duration"
+                  },
+                  "Unit": {
+                    "const": "min"
+                  }
+                },
+                "required": [
+                  "Property",
+                  "Value",
+                  "Unit"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "Property": {
+                    "const": "Sorbent"
+                  }
+                },
+                "required": [
+                  "Property",
+                  "Value"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "Property": {
+                    "const": "Analysis date"
+                  }
+                },
+                "required": [
+                  "Property",
+                  "Value"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "Attributes"
+      ]
+    },
+    "ISO12219-4.ScreeningResults": {
+      "type": "object",
+      "description": "VOC screening (TDS-GC/MS). Columns identical to the VDA 278 example; column 9 is the air concentration as toluene equivalent instead of the mass-related emission. Maintain both column definitions together. Values not supplied are null.",
+      "properties": {
+        "_type": {
+          "const": "InformationSet"
+        },
+        "ArraySpec": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "Property": {
+                  "const": "Retention time"
+                },
+                "Unit": {
+                  "const": "min"
+                }
+              },
+              "required": [
+                "Property",
+                "Unit"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "Property": {
+                  "const": "Substance name"
+                }
+              },
+              "required": [
+                "Property"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "Property": {
+                  "const": "Legacy substance"
+                }
+              },
+              "required": [
+                "Property"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "Property": {
+                  "const": "Mass fragments"
+                }
+              },
+              "required": [
+                "Property"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "Property": {
+                  "const": "Main mass fragment"
+                }
+              },
+              "required": [
+                "Property"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "Property": {
+                  "const": "Potential substance match"
+                }
+              },
+              "required": [
+                "Property"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "Property": {
+                  "const": "CAS registry number"
+                }
+              },
+              "required": [
+                "Property"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "Property": {
+                  "const": "Area"
+                },
+                "Unit": {
+                  "const": "%"
+                }
+              },
+              "required": [
+                "Property",
+                "Unit"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "Property": {
+                  "const": "Concentration (toluene equivalent)"
+                },
+                "Unit": {
+                  "const": "µg*m^-3"
+                }
+              },
+              "required": [
+                "Property",
+                "Unit"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "Property": {
+                  "const": "CLP classifications"
+                }
+              },
+              "required": [
+                "Property"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "Property": {
+                  "const": "GADSL classifications"
+                }
+              },
+              "required": [
+                "Property"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "Property": {
+                  "const": "Remark"
+                }
+              },
+              "required": [
+                "Property"
+              ]
+            }
+          ],
+          "minItems": 12,
+          "maxItems": 12
+        },
+        "ArrayValue": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 12,
+            "maxItems": 12,
+            "prefixItems": [
+              {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              {
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ISO12219.CASNumber"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              {
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              {
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            ]
+          }
+        },
+        "Attributes": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "Property": {
+                    "const": "VOC total concentration"
+                  },
+                  "Unit": {
+                    "const": "µg*m^-3"
+                  }
+                },
+                "required": [
+                  "Property",
+                  "Value",
+                  "Unit"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "_type",
+        "ArraySpec",
+        "ArrayValue",
+        "Attributes"
+      ]
+    },
+    "ISO12219-4.FIDResults": {
+      "type": "object",
+      "description": "FID values: mgC*m^-3 mandatory, ppm optional as separate attribute.",
+      "properties": {
+        "Attributes": {
+          "type": "array",
+          "items": {
+            "properties": {
+              "Unit": {
+                "enum": [
+                  "mgC*m^-3",
+                  "ppm"
+                ]
+              }
+            },
+            "required": [
+              "Unit"
+            ]
+          },
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "Unit": {
+                    "const": "mgC*m^-3"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "Attributes"
+      ]
+    },
+    "ISO12219-4.Execution": {
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "Designation": {
+                "pattern": "^VOC screening"
+              }
+            },
+            "required": [
+              "Designation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "SingleResults": {
+                "$ref": "#/$defs/ISO12219-4.ScreeningResults"
+              },
+              "TestParameters": {
+                "$ref": "#/$defs/ISO12219-4.SamplingParameters"
+              }
+            },
+            "required": [
+              "TestParameters"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "Designation": {
+                "const": "FID"
+              }
+            },
+            "required": [
+              "Designation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "SingleResults": {
+                "$ref": "#/$defs/ISO12219-4.FIDResults"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "Designation": {
+                "pattern": "^(Carbonyls|Target substances|OEM01 )"
+              }
+            },
+            "required": [
+              "Designation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "SingleResults": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/ISO12219-4.TargetSubstancePoint"
+                }
+              },
+              "TestParameters": {
+                "$ref": "#/$defs/ISO12219-4.SamplingParameters"
+              }
+            },
+            "required": [
+              "TestParameters"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "Designation": {
+                "const": "OEM01 BTXES aromatics"
+              }
+            },
+            "required": [
+              "Designation"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/ISO12219.OEM01.BTXESaromatics"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "Designation": {
+                "const": "OEM01 Aldehydes and ketones"
+              }
+            },
+            "required": [
+              "Designation"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/ISO12219.OEM01.Aldehydesandketones"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "Designation": {
+                "const": "OEM01 Amines"
+              }
+            },
+            "required": [
+              "Designation"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/ISO12219.OEM01.Amines"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "Designation": {
+                "const": "OEM01 Nitrosamines"
+              }
+            },
+            "required": [
+              "Designation"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/ISO12219.OEM01.Nitrosamines"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "Designation": {
+                "const": "OEM01 Phthalates"
+              }
+            },
+            "required": [
+              "Designation"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/ISO12219.OEM01.Phthalates"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "Designation": {
+                "const": "OEM01 Glycols and glycol ethers"
+              }
+            },
+            "required": [
+              "Designation"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/ISO12219.OEM01.Glycolsandglycolethers"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "Designation": {
+                "const": "OEM01 Other substances"
+              }
+            },
+            "required": [
+              "Designation"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/ISO12219.OEM01.Othersubstances"
+          }
+        }
+      ]
+    },
+    "ISO12219.OEM01.BTXESaromatics": {
+      "description": "Optional OEM01 template table. Completeness is checked per CAS number (concentration point), order is irrelevant. m,p-Xylene is reported as sum under the CAS number of m-xylene (108-38-3). Substances: Benzol (71-43-2); Toluol (108-88-3); Ethylbenzol (100-41-4); m,p-Xylol (108-38-3); o-Xylol (95-47-6); Styrol (100-42-5); Chlorbenzol (108-90-7); Isopropylbenzol (Cumol) (98-82-8); Propylbenzol (103-65-1); 3-Ethyltoluol (620-14-4); 4-Ethyltoluol (622-96-8); 1,3,5-Trimethylbenzol (Mesitylen) (108-67-8); 2-Ethyltoluol (611-14-3); 1,2,4-Trimethylbenzol (Pseudocumol) (95-63-6); 1,2,3-Trimethylbenzol (Hemellithol) (526-73-8)",
+      "properties": {
+        "SingleResults": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "71-43-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "108-88-3"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "100-41-4"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "108-38-3"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "95-47-6"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "100-42-5"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "108-90-7"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "98-82-8"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "103-65-1"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "620-14-4"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "622-96-8"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "108-67-8"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "611-14-3"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "95-63-6"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "526-73-8"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ISO12219.OEM01.Aldehydesandketones": {
+      "description": "Optional OEM01 template table. Completeness is checked per CAS number (concentration point), order is irrelevant. Substances: Formaldehyd (50-00-0); Acetaldehyd (75-07-0); Aceton (67-64-1); 2-Propenal (Acrolein) (107-02-8); Furfural (98-01-1); Propanal (Propionaldehyd) (123-38-6); 2-Butenal (Crotonaldehyd) (123-73-9); 2-Butanon (78-93-3); Butyraldehyd (Butanal) (123-72-8); Benzaldehyd (100-52-7); 3-Methylbutanal (Isovaleraldehyd) (590-86-3); Cyclohexanon (108-94-1); Pentanal (Valeraldehyd) (110-62-3); 4-Methyl-2-pentanon (108-10-1); Hexanal (66-25-1); Heptanal (111-71-7); Nonanal (124-19-6); m/p-Tolualdehyd (620-23-5); o-Tolualdehyd (529-20-4); 2,5-Dimethylbenzaldehyd (5779-94-2); Glutaral (111-30-8); Octanal (124-13-0); Decanal (112-31-2)",
+      "properties": {
+        "SingleResults": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "50-00-0"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "75-07-0"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "67-64-1"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "107-02-8"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "98-01-1"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "123-38-6"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "123-73-9"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "78-93-3"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "123-72-8"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "100-52-7"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "590-86-3"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "108-94-1"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "110-62-3"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "108-10-1"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "66-25-1"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "111-71-7"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "124-19-6"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "620-23-5"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "529-20-4"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "5779-94-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "111-30-8"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "124-13-0"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "112-31-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ISO12219.OEM01.Amines": {
+      "description": "Optional OEM01 template table. Completeness is checked per CAS number (concentration point), order is irrelevant. Substances: N-Methylamin (74-89-5); Morpholin (110-91-8); N-Ethylamin (75-04-7); Dimethylamin (124-40-3); Pyrrolidin (123-75-1); 2-Butylamin (13952-84-6); i-Butylamin (78-81-9); N-Butylamin (109-73-9); t-Butylamin (75-64-9); Diethylamin (109-89-7); Anilin (62-53-3); Piperidin (110-89-4); N-Methylanilin (100-61-8); Cyclohexylamin (108-91-8); Ethylendiamin (107-15-3); N-Ethylanilin (103-69-5); Dipropylamin (142-84-7); Piperazin (110-85-0); Di-i-Butylamin (110-96-3); Dibutylamin (111-92-2); N-Propylamin (107-10-8); 2-Ethylaminoethanol (110-73-6); 1-Amino-2-propanol (78-96-6); Diethanolamin (111-42-2); Ethanolamin (141-43-5); 2,4,5-Trimethylanilin (137-17-7); p-Toluidin (106-49-0); Methylhydrazin (60-34-4); Propylendiamin (109-76-2); 1,4-Phenylendiamin (106-50-3); 4,4'-Diaminodiphenylmethan (101-77-9); 4-Methyl-m-phenylendiamin (95-80-7); Diallylamin (124-02-7); Isophorondiamin (2855-13-2); Tetraethylenpentamin (112-57-2); Dibenzylamin (103-49-1); Benzidin (92-87-5); N-Ethyl-m-toluidin (102-27-2); N-Ethylbenzylamin (14321-27-8)",
+      "properties": {
+        "SingleResults": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "74-89-5"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "110-91-8"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "75-04-7"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "124-40-3"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "123-75-1"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "13952-84-6"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "78-81-9"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "109-73-9"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "75-64-9"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "109-89-7"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "62-53-3"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "110-89-4"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "100-61-8"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "108-91-8"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "107-15-3"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "103-69-5"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "142-84-7"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "110-85-0"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "110-96-3"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "111-92-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "107-10-8"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "110-73-6"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "78-96-6"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "111-42-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "141-43-5"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "137-17-7"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "106-49-0"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "60-34-4"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "109-76-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "106-50-3"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "101-77-9"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "95-80-7"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "124-02-7"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "2855-13-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "112-57-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "103-49-1"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "92-87-5"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "102-27-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "14321-27-8"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ISO12219.OEM01.Nitrosamines": {
+      "description": "Optional OEM01 template table. Completeness is checked per CAS number (concentration point), order is irrelevant. Substances: N-Nitrosodimethylamin (62-75-9); N-Nitrosodiethylamin (55-18-5); N-Nitrosodipropylamin (621-64-7); N-Nitrosodibutylamin (924-16-3); N-Nitrosopiperidin (100-75-4); N-Nitrosopyrrolidin (930-55-2); N-Nitrosomorpholin (59-89-2); N-Nitrosomethylethylamin (10595-95-6); N-Nitrosodiisopropylamin (601-77-4)",
+      "properties": {
+        "SingleResults": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "62-75-9"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "55-18-5"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "621-64-7"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "924-16-3"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "100-75-4"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "930-55-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "59-89-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "10595-95-6"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "601-77-4"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ISO12219.OEM01.Phthalates": {
+      "description": "Optional OEM01 template table. Completeness is checked per CAS number (concentration point), order is irrelevant. Substances: Dimethylphthalat (131-11-3); Diethylphthalat (84-66-2); Diallylphthalat (131-17-9); Di-n-propylphthalat (131-16-8); Diphenylphthalat (84-62-8); Benzylbutylphthalat (85-68-7); Diisobutylphthalat (84-69-5); Dibutylphthalat (84-74-2); Bis(2-ethylhexyl)phthalat (117-81-7); Di-n-octylphthalat (117-84-0); Diisononylphthalat (28553-12-0); Diisodecylphthalat (26761-40-0)",
+      "properties": {
+        "SingleResults": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "131-11-3"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "84-66-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "131-17-9"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "131-16-8"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "84-62-8"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "85-68-7"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "84-69-5"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "84-74-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "117-81-7"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "117-84-0"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "28553-12-0"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "26761-40-0"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ISO12219.OEM01.Glycolsandglycolethers": {
+      "description": "Optional OEM01 template table. Completeness is checked per CAS number (concentration point), order is irrelevant. Substances: 1-Methoxy-2-propanol (107-98-2); 1-Methoxy-2-propylacetat (108-65-6); 1-Ethoxy-2-propanol (1569-02-4); 1-Ethoxy-2-propylacetat (54839-24-6); 2-Methoxyethanol (109-86-4); 2-Methoxyethylacetat (110-49-6); 2-Ethoxyethanol (110-80-5); 2-Ethoxyethylacetat (111-15-9); 2-Butoxyethanol (111-76-2); 2-Butoxyethylacetat (112-07-2)",
+      "properties": {
+        "SingleResults": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "107-98-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "108-65-6"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "1569-02-4"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "54839-24-6"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "109-86-4"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "110-49-6"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "110-80-5"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "111-15-9"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "111-76-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "112-07-2"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ISO12219.OEM01.Othersubstances": {
+      "description": "Optional OEM01 template table. Completeness is checked per CAS number (concentration point), order is irrelevant. Substances: 1,3-Butadien (106-99-0); 1,3-Dichlor-2-propanol (96-23-1)",
+      "properties": {
+        "SingleResults": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "106-99-0"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Property": {
+                    "const": "Concentration"
+                  },
+                  "BusinessKeys": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "const": "CAS registry number"
+                        },
+                        "Value": {
+                          "const": "96-23-1"
+                        }
+                      },
+                      "required": [
+                        "Name",
+                        "Value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "Property",
+                  "BusinessKeys"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ISO12219-4.ChamberConditions": {
+      "type": "object",
+      "description": "Chamber conditions, stated once per topic.",
+      "properties": {
+        "Designation": {
+          "const": "Chamber conditions"
+        },
+        "Attributes": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "Property": {
+                    "const": "Chamber volume"
+                  },
+                  "Unit": {
+                    "const": "m^3"
+                  }
+                },
+                "required": [
+                  "Property",
+                  "Value",
+                  "Unit"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "Property": {
+                    "const": "Temperature"
+                  },
+                  "Unit": {
+                    "const": "°C"
+                  }
+                },
+                "required": [
+                  "Property",
+                  "Value",
+                  "Unit"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "Property": {
+                    "const": "Relative humidity"
+                  },
+                  "Unit": {
+                    "const": "%"
+                  }
+                },
+                "required": [
+                  "Property",
+                  "Value",
+                  "Unit"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "Property": {
+                    "const": "Air exchange rate"
+                  },
+                  "Unit": {
+                    "const": "1/h"
+                  }
+                },
+                "required": [
+                  "Property",
+                  "Value",
+                  "Unit"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "Property": {
+                    "const": "Supply air flow"
+                  },
+                  "Unit": {
+                    "const": "NL/min"
+                  }
+                },
+                "required": [
+                  "Property",
+                  "Value",
+                  "Unit"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "Property": {
+                    "const": "Loading factor"
+                  },
+                  "Unit": {
+                    "const": "m^2*m^-3"
+                  }
+                },
+                "required": [
+                  "Property",
+                  "Value",
+                  "Unit"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "Designation",
+        "Attributes"
+      ]
+    },
+    "ISO12219-4.Specimen": {
+      "type": "object",
+      "properties": {
+        "AdditionalInformation": {
+          "properties": {
+            "Attributes": {
+              "type": "array",
+              "allOf": [
+                {
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "Property": {
+                        "const": "Specimen surface area"
+                      },
+                      "Unit": {
+                        "const": "m^2"
+                      }
+                    },
+                    "required": [
+                      "Property",
+                      "Value",
+                      "Unit"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "Attributes"
+          ]
+        }
+      },
+      "required": [
+        "AdditionalInformation"
+      ]
+    },
+    "ISO12219-4.TestSeries": {
+      "type": "object",
+      "properties": {
+        "_type": {
+          "const": "TestSeries"
+        },
+        "TestType": {
+          "const": "Small chamber method"
+        },
+        "Specification": {
+          "type": "object",
+          "properties": {
+            "Authority": {
+              "const": "ISO"
+            },
+            "Number": {
+              "const": "12219"
+            },
+            "SubNumber": {
+              "const": "4"
+            },
+            "IssueDate": {
+              "const": "2013-04"
+            }
+          },
+          "required": [
+            "Authority",
+            "Type",
+            "Number",
+            "SubNumber",
+            "IssueDate"
+          ]
+        },
+        "AdditionalInformation": {
+          "$ref": "#/$defs/ISO12219-4.ChamberConditions"
+        },
+        "Specimens": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/ISO12219-4.Specimen"
+          }
+        },
+        "Executions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ISO12219-4.Execution"
+          },
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "Designation": {
+                    "pattern": "^VOC screening"
+                  }
+                },
+                "required": [
+                  "Designation"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "Designation": {
+                    "pattern": "^(Carbonyls|OEM01 Aldehydes and ketones)$"
+                  }
+                },
+                "required": [
+                  "Designation"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "_type",
+        "TestType",
+        "Specification",
+        "AdditionalInformation",
+        "Specimens",
+        "Executions"
+      ]
+    },
+    "ISO12219-7.PanelRating": {
+      "type": "object",
+      "description": "Rating of one pseudonymised panel member. Exclusion is expressed only by omitting the _id from the final rating's SingleResultIDs; reason may be given in Comment.",
+      "properties": {
+        "_type": {
+          "const": "SingleResultPoint"
+        },
+        "Property": {
+          "const": "Odour rating"
+        },
+        "Value": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "BusinessKeys": {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "Name": {
+                "const": "Panel member"
+              }
+            },
+            "required": [
+              "Name",
+              "Value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "_id",
+        "_type",
+        "Property",
+        "Value",
+        "BusinessKeys"
+      ]
+    },
+    "ISO12219-7.Execution": {
+      "type": "object",
+      "properties": {
+        "Designation": {
+          "const": "Odour panel assessment"
+        },
+        "Tester": false,
+        "SingleResults": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "$ref": "#/$defs/ISO12219-7.PanelRating"
+          }
+        }
+      },
+      "required": [
+        "Designation"
+      ]
+    },
+    "ISO12219-7.FinalRating": {
+      "type": "object",
+      "properties": {
+        "Property": {
+          "const": "Odour rating final"
+        },
+        "Value": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "SingleResultIDs": {
+          "type": "array",
+          "minItems": 1
+        }
+      },
+      "required": [
+        "Property",
+        "Value",
+        "SingleResultIDs",
+        "Aggregation"
+      ]
+    },
+    "ISO12219-7.OdourPole": {
+      "type": "object",
+      "properties": {
+        "Property": {
+          "const": "Odour pole present"
+        },
+        "Value": {
+          "type": "boolean"
+        },
+        "BusinessKeys": {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "Name": {
+                "const": "Odour pole"
+              }
+            },
+            "required": [
+              "Name",
+              "Value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "Property",
+        "Value",
+        "BusinessKeys"
+      ]
+    },
+    "ISO12219.OEM01.OdourPoles": {
+      "description": "Optional OEM01 pole list (25 poles, English translation proposal). Triggered when a pole carries the business key Odour pole list = OEM01.",
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Amine-like"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Aromatic"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Chemical"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Chlorine-like"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Vinegar"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Faecal"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Fatty"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Fruity"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Rubber-like"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Woody"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Earthy"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Plastic"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Leather"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Solvent"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Musty"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Phenolic"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Rancid"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Sour"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Sulphurous"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Soapy"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Pungent"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Sweet"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Technical"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Burnt"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "Property": {
+                "const": "Odour pole present"
+              },
+              "BusinessKeys": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "const": "Odour pole"
+                    },
+                    "Value": {
+                      "const": "Spicy"
+                    }
+                  },
+                  "required": [
+                    "Name",
+                    "Value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "Property",
+              "BusinessKeys"
+            ]
+          }
+        }
+      ]
+    },
+    "ISO12219-7.TestSeries": {
+      "type": "object",
+      "properties": {
+        "_type": {
+          "const": "TestSeries"
+        },
+        "TestType": {
+          "const": "Odour determination"
+        },
+        "Specification": {
+          "type": "object",
+          "properties": {
+            "Authority": {
+              "const": "ISO"
+            },
+            "Number": {
+              "const": "12219"
+            },
+            "SubNumber": {
+              "const": "7"
+            },
+            "IssueDate": {
+              "const": "2017-02"
+            }
+          },
+          "required": [
+            "Authority",
+            "Type",
+            "Number",
+            "SubNumber",
+            "IssueDate"
+          ]
+        },
+        "AdditionalInformation": {
+          "properties": {
+            "Attributes": {
+              "type": "array",
+              "allOf": [
+                {
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "Property": {
+                        "const": "Odour evaluation method"
+                      }
+                    },
+                    "required": [
+                      "Property",
+                      "Value"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "Attributes"
+          ]
+        },
+        "Specimens": {
+          "type": "array",
+          "minItems": 1
+        },
+        "Executions": {
+          "type": "array",
+          "contains": {
+            "$ref": "#/$defs/ISO12219-7.Execution"
+          }
+        },
+        "ReportedProperties": {
+          "type": "array",
+          "items": {
+            "if": {
+              "properties": {
+                "Property": {
+                  "const": "Odour pole present"
+                }
+              },
+              "required": [
+                "Property"
+              ]
+            },
+            "then": {
+              "$ref": "#/$defs/ISO12219-7.OdourPole"
+            }
+          },
+          "contains": {
+            "$ref": "#/$defs/ISO12219-7.FinalRating"
+          },
+          "if": {
+            "contains": {
+              "properties": {
+                "BusinessKeys": {
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "Name": {
+                        "const": "Odour pole list"
+                      },
+                      "Value": {
+                        "const": "OEM01"
+                      }
+                    },
+                    "required": [
+                      "Name",
+                      "Value"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "BusinessKeys"
+              ]
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/ISO12219.OEM01.OdourPoles"
+          }
+        }
+      },
+      "required": [
+        "_type",
+        "TestType",
+        "Specification",
+        "AdditionalInformation",
+        "Specimens",
+        "Executions",
+        "ReportedProperties"
+      ]
+    }
+  }
+}

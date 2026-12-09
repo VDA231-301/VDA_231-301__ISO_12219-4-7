@@ -1,0 +1,2084 @@
+{
+  "_id": "01917fb1-6d60-8abc-8abc-000000000104",
+  "_type": "TestingProject",
+  "_schemaVersion": "3.0.0",
+  "Client": {
+    "_id": "01917fb1-6d60-8abc-8abc-000000000105",
+    "_type": "Location",
+    "Name": "OEM01 (example client)",
+    "Identification": [
+      {
+        "Type": "Example Identification Type",
+        "Identifier": "00001"
+      }
+    ]
+  },
+  "ContractorID": "01917fb1-6d60-8abc-8abc-000000000003",
+  "ClientOrderNumber": "MX1232611180001",
+  "LaboratoryOrderNumber": "2026111800123TL04",
+  "ReportData": {
+    "_id": "01917fb1-6d60-8abc-8abc-000000000106",
+    "_type": "ReportData",
+    "ReportNumber": "BMK-2026-0123",
+    "OrderDate": {
+      "Date": "2026-11-10"
+    },
+    "ReportDate": {
+      "Date": "2026-11-27"
+    },
+    "TestingCenterID": "01917fb1-6d60-8abc-8abc-000000000003",
+    "Signatory": {
+      "_id": "01917fb1-6d60-8abc-8abc-000000000107",
+      "_type": "Person",
+      "FirstName": "Jane",
+      "LastName": "Doe"
+    }
+  },
+  "ComponentMasters": [
+    {
+      "_id": "01917fb1-6d60-8abc-8abc-000000000002",
+      "_type": "ComponentMaster",
+      "Designation": "Door trim panel front left",
+      "CustomerPartNumber": "X1234567890",
+      "OemIdentifier": "OEM01",
+      "Instances": [
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000001",
+          "_type": "ComponentInstance",
+          "SerialNumber": "0123456789",
+          "ProductionDate": {
+            "Date": "2026-11-03"
+          },
+          "DateOfReceipt": {
+            "Date": "2026-11-14"
+          }
+        }
+      ]
+    }
+  ],
+  "Topics": [
+    {
+      "_id": "01917fb1-6d60-8abc-8abc-000000000061",
+      "_type": "TestSeries",
+      "PredecessorID": null,
+      "SuccessorID": null,
+      "Specification": {
+        "Authority": "ISO",
+        "Type": "ISO",
+        "Number": "12219",
+        "SubNumber": "4",
+        "IssueDate": "2013-04",
+        "Title": "Interior air of road vehicles - Part 4: Small chamber method"
+      },
+      "TestType": "Small chamber method",
+      "ComponentMasterID": "01917fb1-6d60-8abc-8abc-000000000002",
+      "TestingCenterID": "01917fb1-6d60-8abc-8abc-000000000003",
+      "NumberOfExecutions": 5,
+      "AdditionalInformation": {
+        "_id": "01917fb1-6d60-8abc-8abc-000000000062",
+        "_type": "InformationSet",
+        "Designation": "Chamber conditions",
+        "Attributes": [
+          {
+            "Property": "Chamber volume",
+            "Value": 1.0,
+            "Unit": "m^3"
+          },
+          {
+            "Property": "Temperature",
+            "Value": 65,
+            "Unit": "°C"
+          },
+          {
+            "Property": "Relative humidity",
+            "Value": 5,
+            "Unit": "%"
+          },
+          {
+            "Property": "Air exchange rate",
+            "Value": 0.4,
+            "Unit": "1/h"
+          },
+          {
+            "Property": "Supply air flow",
+            "Value": 6.7,
+            "Unit": "NL/min"
+          },
+          {
+            "Property": "Loading factor",
+            "Value": 0.4,
+            "Unit": "m^2*m^-3"
+          }
+        ]
+      },
+      "Specimens": [
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000004",
+          "_type": "Specimen",
+          "Designation": "Türverkleidung komplett (Beispiel)",
+          "ComponentInstanceID": "01917fb1-6d60-8abc-8abc-000000000001",
+          "AdditionalInformation": {
+            "_id": "01917fb1-6d60-8abc-8abc-000000000063",
+            "_type": "InformationSet",
+            "Designation": "Specimen properties",
+            "Attributes": [
+              {
+                "Property": "Specimen surface area",
+                "Value": 0.4,
+                "Unit": "m^2"
+              },
+              {
+                "Property": "Specimen mass",
+                "Value": 1.2,
+                "Unit": "kg"
+              },
+              {
+                "Property": "Number of specimens",
+                "Value": 1
+              }
+            ]
+          },
+          "ProcessHistory": [
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000064",
+              "_type": "ProcessStep",
+              "Index": 1,
+              "ProcessData": {
+                "_id": "01917fb1-6d60-8abc-8abc-000000000065",
+                "_type": "InformationSet",
+                "Designation": "Storage",
+                "Attributes": [
+                  {
+                    "Property": "Packaging",
+                    "Value": "PE bag, sealed",
+                    "ValueType": "Text"
+                  },
+                  {
+                    "Property": "Storage until test",
+                    "Value": 3,
+                    "Unit": "d"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "Executions": [
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000006",
+          "_type": "TestExecution",
+          "Designation": "VOC screening tube 1",
+          "Numerator": 1,
+          "SpecimenID": "01917fb1-6d60-8abc-8abc-000000000004",
+          "MeasurementSystems": [
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000007",
+              "_type": "MeasurementSystem",
+              "Designation": "TDS-GC/MS",
+              "SystemType": "GC-MS",
+              "Location": "Laboratory 1"
+            }
+          ],
+          "TestParameters": {
+            "_id": "01917fb1-6d60-8abc-8abc-000000000008",
+            "_type": "InformationSet",
+            "Designation": "Sampling",
+            "Attributes": [
+              {
+                "Property": "Sampling volume",
+                "Value": 3.0,
+                "Unit": "NL"
+              },
+              {
+                "Property": "Sampling flow",
+                "Value": 0.1,
+                "Unit": "NL/min"
+              },
+              {
+                "Property": "Sampling duration",
+                "Value": 30,
+                "Unit": "min"
+              },
+              {
+                "Property": "Sorbent",
+                "Value": "Tenax TA",
+                "ValueType": "Text"
+              },
+              {
+                "Property": "Analysis date",
+                "Value": {
+                  "Date": "2026-11-19"
+                }
+              }
+            ]
+          },
+          "SingleResults": {
+            "_id": "01917fb1-6d60-8abc-8abc-000000000005",
+            "_type": "InformationSet",
+            "Designation": "VOC screening",
+            "Attributes": [
+              {
+                "Property": "Method",
+                "Value": "ISO12219-4-VOC.M",
+                "ValueType": "Text"
+              },
+              {
+                "Property": "VOC total concentration",
+                "Value": 312.0,
+                "Unit": "µg*m^-3"
+              },
+              {
+                "Property": "VOC total concentration ppm",
+                "Value": 0.0828,
+                "Unit": "ppm"
+              }
+            ],
+            "ArraySpec": [
+              {
+                "Property": "Retention time",
+                "Unit": "min"
+              },
+              {
+                "Property": "Substance name"
+              },
+              {
+                "Property": "Legacy substance"
+              },
+              {
+                "Property": "Mass fragments"
+              },
+              {
+                "Property": "Main mass fragment"
+              },
+              {
+                "Property": "Potential substance match"
+              },
+              {
+                "Property": "CAS registry number"
+              },
+              {
+                "Property": "Area",
+                "Unit": "%"
+              },
+              {
+                "Property": "Concentration (toluene equivalent)",
+                "Unit": "µg*m^-3"
+              },
+              {
+                "Property": "CLP classifications"
+              },
+              {
+                "Property": "GADSL classifications"
+              },
+              {
+                "Property": "Remark"
+              }
+            ],
+            "ArrayValue": [
+              [
+                13.79,
+                "chlorobenzene",
+                null,
+                [
+                  112,
+                  77,
+                  114,
+                  51,
+                  50
+                ],
+                112,
+                null,
+                "108-90-7",
+                5.9,
+                3.1,
+                [],
+                [],
+                null
+              ],
+              [
+                14.54,
+                "ethylbenzene",
+                null,
+                [
+                  91,
+                  106,
+                  51,
+                  78,
+                  77
+                ],
+                91,
+                null,
+                "100-41-4",
+                4.2,
+                2.2,
+                [],
+                [
+                  "D"
+                ],
+                null
+              ],
+              [
+                16.02,
+                "styrene",
+                null,
+                [
+                  104,
+                  103,
+                  78,
+                  51,
+                  77
+                ],
+                104,
+                null,
+                "100-42-5",
+                6.1,
+                3.2,
+                [
+                  "Repr. 2"
+                ],
+                [
+                  "D"
+                ],
+                null
+              ],
+              [
+                17.35,
+                "phenol",
+                null,
+                [
+                  94,
+                  66,
+                  65,
+                  39
+                ],
+                94,
+                null,
+                "108-95-2",
+                18.4,
+                9.7,
+                [
+                  "Muta. 2"
+                ],
+                [
+                  "D"
+                ],
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000010",
+          "_type": "TestExecution",
+          "Designation": "VOC screening tube 2",
+          "Numerator": 2,
+          "SpecimenID": "01917fb1-6d60-8abc-8abc-000000000004",
+          "MeasurementSystems": [
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000011",
+              "_type": "MeasurementSystem",
+              "Designation": "TDS-GC/MS",
+              "SystemType": "GC-MS",
+              "Location": "Laboratory 1"
+            }
+          ],
+          "TestParameters": {
+            "_id": "01917fb1-6d60-8abc-8abc-000000000012",
+            "_type": "InformationSet",
+            "Designation": "Sampling",
+            "Attributes": [
+              {
+                "Property": "Sampling volume",
+                "Value": 2.0,
+                "Unit": "NL"
+              },
+              {
+                "Property": "Sampling flow",
+                "Value": 0.1,
+                "Unit": "NL/min"
+              },
+              {
+                "Property": "Sampling duration",
+                "Value": 20,
+                "Unit": "min"
+              },
+              {
+                "Property": "Sorbent",
+                "Value": "Tenax TA",
+                "ValueType": "Text"
+              },
+              {
+                "Property": "Analysis date",
+                "Value": {
+                  "Date": "2026-11-19"
+                }
+              }
+            ]
+          },
+          "SingleResults": {
+            "_id": "01917fb1-6d60-8abc-8abc-000000000009",
+            "_type": "InformationSet",
+            "Designation": "VOC screening",
+            "Attributes": [
+              {
+                "Property": "Method",
+                "Value": "ISO12219-4-VOC.M",
+                "ValueType": "Text"
+              },
+              {
+                "Property": "VOC total concentration",
+                "Value": 298.0,
+                "Unit": "µg*m^-3"
+              },
+              {
+                "Property": "VOC total concentration ppm",
+                "Value": 0.079,
+                "Unit": "ppm"
+              }
+            ],
+            "ArraySpec": [
+              {
+                "Property": "Retention time",
+                "Unit": "min"
+              },
+              {
+                "Property": "Substance name"
+              },
+              {
+                "Property": "Legacy substance"
+              },
+              {
+                "Property": "Mass fragments"
+              },
+              {
+                "Property": "Main mass fragment"
+              },
+              {
+                "Property": "Potential substance match"
+              },
+              {
+                "Property": "CAS registry number"
+              },
+              {
+                "Property": "Area",
+                "Unit": "%"
+              },
+              {
+                "Property": "Concentration (toluene equivalent)",
+                "Unit": "µg*m^-3"
+              },
+              {
+                "Property": "CLP classifications"
+              },
+              {
+                "Property": "GADSL classifications"
+              },
+              {
+                "Property": "Remark"
+              }
+            ],
+            "ArrayValue": [
+              [
+                13.79,
+                "chlorobenzene",
+                null,
+                [
+                  112,
+                  77,
+                  114,
+                  51,
+                  50
+                ],
+                112,
+                null,
+                "108-90-7",
+                5.9,
+                3.1,
+                [],
+                [],
+                null
+              ],
+              [
+                14.54,
+                "ethylbenzene",
+                null,
+                [
+                  91,
+                  106,
+                  51,
+                  78,
+                  77
+                ],
+                91,
+                null,
+                "100-41-4",
+                4.2,
+                2.2,
+                [],
+                [
+                  "D"
+                ],
+                null
+              ],
+              [
+                16.02,
+                "styrene",
+                null,
+                [
+                  104,
+                  103,
+                  78,
+                  51,
+                  77
+                ],
+                104,
+                null,
+                "100-42-5",
+                6.1,
+                3.2,
+                [
+                  "Repr. 2"
+                ],
+                [
+                  "D"
+                ],
+                null
+              ],
+              [
+                17.35,
+                "phenol",
+                null,
+                [
+                  94,
+                  66,
+                  65,
+                  39
+                ],
+                94,
+                null,
+                "108-95-2",
+                18.4,
+                9.7,
+                [
+                  "Muta. 2"
+                ],
+                [
+                  "D"
+                ],
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000028",
+          "_type": "TestExecution",
+          "Designation": "OEM01 BTXES aromatics",
+          "Numerator": 3,
+          "SpecimenID": "01917fb1-6d60-8abc-8abc-000000000004",
+          "MeasurementSystems": [
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000029",
+              "_type": "MeasurementSystem",
+              "Designation": "TDS-GC/MS",
+              "SystemType": "GC-MS",
+              "Location": "Laboratory 1"
+            }
+          ],
+          "TestParameters": {
+            "_id": "01917fb1-6d60-8abc-8abc-000000000030",
+            "_type": "InformationSet",
+            "Designation": "Sampling",
+            "Attributes": [
+              {
+                "Property": "Sampling volume",
+                "Value": 4.0,
+                "Unit": "NL"
+              },
+              {
+                "Property": "Sampling flow",
+                "Value": 0.2,
+                "Unit": "NL/min"
+              },
+              {
+                "Property": "Sampling duration",
+                "Value": 20,
+                "Unit": "min"
+              },
+              {
+                "Property": "Sorbent",
+                "Value": "Tenax TA",
+                "ValueType": "Text"
+              },
+              {
+                "Property": "Analysis date",
+                "Value": {
+                  "Date": "2026-11-20"
+                }
+              }
+            ]
+          },
+          "SingleResults": [
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000013",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": 10.6,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "71-43-2"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Benzol"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000014",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "108-88-3"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Toluol"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000015",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "100-41-4"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Ethylbenzol"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000016",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": 5.5,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "108-38-3"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "m,p-Xylol"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000017",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "95-47-6"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "o-Xylol"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000018",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "100-42-5"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Styrol"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000019",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": 16.7,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "108-90-7"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Chlorbenzol"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000020",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "98-82-8"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Isopropylbenzol (Cumol)"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000021",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "103-65-1"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Propylbenzol"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000022",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": 7.5,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "620-14-4"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "3-Ethyltoluol"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000023",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "622-96-8"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "4-Ethyltoluol"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000024",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "108-67-8"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "1,3,5-Trimethylbenzol (Mesitylen)"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000025",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": 4.1,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "611-14-3"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "2-Ethyltoluol"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000026",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "95-63-6"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "1,2,4-Trimethylbenzol (Pseudocumol)"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000027",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "526-73-8"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "1,2,3-Trimethylbenzol (Hemellithol)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000054",
+          "_type": "TestExecution",
+          "Designation": "OEM01 Aldehydes and ketones",
+          "Numerator": 4,
+          "SpecimenID": "01917fb1-6d60-8abc-8abc-000000000004",
+          "MeasurementSystems": [
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000055",
+              "_type": "MeasurementSystem",
+              "Designation": "HPLC-DAD",
+              "SystemType": "HPLC",
+              "Location": "Laboratory 1"
+            }
+          ],
+          "TestParameters": {
+            "_id": "01917fb1-6d60-8abc-8abc-000000000056",
+            "_type": "InformationSet",
+            "Designation": "Sampling",
+            "Attributes": [
+              {
+                "Property": "Sampling volume",
+                "Value": 4.0,
+                "Unit": "NL"
+              },
+              {
+                "Property": "Sampling flow",
+                "Value": 0.2,
+                "Unit": "NL/min"
+              },
+              {
+                "Property": "Sampling duration",
+                "Value": 20,
+                "Unit": "min"
+              },
+              {
+                "Property": "Sorbent",
+                "Value": "DNPH cartridge",
+                "ValueType": "Text"
+              },
+              {
+                "Property": "Analysis date",
+                "Value": {
+                  "Date": "2026-11-20"
+                }
+              }
+            ]
+          },
+          "SingleResults": [
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000031",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": 17.0,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "50-00-0"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Formaldehyd"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000032",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "75-07-0"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Acetaldehyd"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000033",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "67-64-1"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Aceton"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000034",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": 36.8,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "107-02-8"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "2-Propenal (Acrolein)"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000035",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "98-01-1"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Furfural"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000036",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "123-38-6"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Propanal (Propionaldehyd)"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000037",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": 32.3,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "123-73-9"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "2-Butenal (Crotonaldehyd)"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000038",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "78-93-3"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "2-Butanon"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000039",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "123-72-8"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Butyraldehyd (Butanal)"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000040",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": 31.0,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "100-52-7"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Benzaldehyd"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000041",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "590-86-3"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "3-Methylbutanal (Isovaleraldehyd)"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000042",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "108-94-1"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Cyclohexanon"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000043",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": 10.0,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "110-62-3"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Pentanal (Valeraldehyd)"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000044",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "108-10-1"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "4-Methyl-2-pentanon"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000045",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "66-25-1"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Hexanal"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000046",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": 22.2,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "111-71-7"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Heptanal"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000047",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "124-19-6"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Nonanal"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000048",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "620-23-5"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "m/p-Tolualdehyd"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000049",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": 12.2,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "529-20-4"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "o-Tolualdehyd"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000050",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "5779-94-2"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "2,5-Dimethylbenzaldehyd"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000051",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "111-30-8"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Glutaral"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000052",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": 8.1,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "124-13-0"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Octanal"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000053",
+              "_type": "SingleResultPoint",
+              "Property": "Concentration",
+              "Unit": "µg*m^-3",
+              "LimitOfDetermination": 1.0,
+              "Value": null,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "112-31-2"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Decanal"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000057",
+              "_type": "SingleResultPoint",
+              "Property": "Area specific emission rate",
+              "Unit": "µg*m^-2*h^-1",
+              "Value": 12.4,
+              "BusinessKeys": [
+                {
+                  "Name": "CAS registry number",
+                  "Value": "50-00-0"
+                },
+                {
+                  "Name": "Substance name",
+                  "Value": "Formaldehyd"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000058",
+          "_type": "TestExecution",
+          "Designation": "FID",
+          "Numerator": 5,
+          "SpecimenID": "01917fb1-6d60-8abc-8abc-000000000004",
+          "MeasurementSystems": [
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000059",
+              "_type": "MeasurementSystem",
+              "Designation": "FID",
+              "SystemType": "Flame ionisation detector",
+              "Location": "Laboratory 1"
+            }
+          ],
+          "SingleResults": {
+            "_id": "01917fb1-6d60-8abc-8abc-000000000060",
+            "_type": "InformationSet",
+            "Designation": "FID",
+            "Attributes": [
+              {
+                "Property": "HC concentration initial 65 degC",
+                "Value": 1.8,
+                "Unit": "mgC*m^-3"
+              },
+              {
+                "Property": "HC concentration initial 65 degC",
+                "Value": 3.4,
+                "Unit": "ppm"
+              },
+              {
+                "Property": "HC concentration 65 degC 4 h",
+                "Value": 0.9,
+                "Unit": "mgC*m^-3"
+              },
+              {
+                "Property": "HC concentration 100 degC",
+                "Value": 2.6,
+                "Unit": "mgC*m^-3"
+              }
+            ]
+          }
+        }
+      ],
+      "ReportedProperties": [
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000066",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Variable/Quantitative",
+          "Property": "VOC total concentration",
+          "Unit": "µg*m^-3",
+          "Value": 298.0,
+          "Aggregation": "None",
+          "SingleResultIDs": [
+            "01917fb1-6d60-8abc-8abc-000000000009"
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000067",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "CLP classification",
+          "ValueType": "Text",
+          "Value": "Repr. 2",
+          "Aggregation": "None",
+          "BusinessKeys": [
+            {
+              "Name": "CAS registry number",
+              "Value": "100-42-5"
+            }
+          ],
+          "SingleResultIDs": [
+            "01917fb1-6d60-8abc-8abc-000000000009"
+          ]
+        }
+      ]
+    },
+    {
+      "_id": "01917fb1-6d60-8abc-8abc-000000000099",
+      "_type": "TestSeries",
+      "PredecessorID": null,
+      "SuccessorID": null,
+      "Specification": {
+        "Authority": "ISO",
+        "Type": "ISO",
+        "Number": "12219",
+        "SubNumber": "7",
+        "IssueDate": "2017-02",
+        "Title": "Interior air of road vehicles - Part 7: Odour determination"
+      },
+      "TestType": "Odour determination",
+      "ComponentMasterID": "01917fb1-6d60-8abc-8abc-000000000002",
+      "TestingCenterID": "01917fb1-6d60-8abc-8abc-000000000003",
+      "NumberOfExecutions": 1,
+      "AdditionalInformation": {
+        "_id": "01917fb1-6d60-8abc-8abc-000000000100",
+        "_type": "InformationSet",
+        "Designation": "Odour test conditions",
+        "Attributes": [
+          {
+            "Property": "Odour evaluation method",
+            "Value": "ISO 12219-7 Annex C",
+            "ValueType": "Text"
+          },
+          {
+            "Property": "Sampling",
+            "Value": "Bag method, chamber air",
+            "ValueType": "Text"
+          },
+          {
+            "Property": "Dilution",
+            "Value": "none",
+            "ValueType": "Text"
+          },
+          {
+            "Property": "Sampling start after loading",
+            "Value": 110,
+            "Unit": "min"
+          },
+          {
+            "Property": "Sampling duration",
+            "Value": 10,
+            "Unit": "min"
+          }
+        ]
+      },
+      "Specimens": [
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000068",
+          "_type": "Specimen",
+          "Designation": "Türverkleidung komplett (Beispiel), gleiche Kammerbeladung wie ISO 12219-4",
+          "ComponentInstanceID": "01917fb1-6d60-8abc-8abc-000000000001"
+        }
+      ],
+      "Executions": [
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000101",
+          "_type": "TestExecution",
+          "Designation": "Odour panel assessment",
+          "Numerator": 1,
+          "SpecimenID": "01917fb1-6d60-8abc-8abc-000000000068",
+          "MeasurementSystems": [
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000102",
+              "_type": "MeasurementSystem",
+              "Designation": "Odour panel",
+              "SystemType": "Olfactory assessment",
+              "Location": "Laboratory 1"
+            }
+          ],
+          "SingleResults": [
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000069",
+              "_type": "SingleResultPoint",
+              "Property": "Odour rating",
+              "Value": 2.5,
+              "BusinessKeys": [
+                {
+                  "Name": "Panel member",
+                  "Value": "1"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000070",
+              "_type": "SingleResultPoint",
+              "Property": "Odour rating",
+              "Value": 3.0,
+              "BusinessKeys": [
+                {
+                  "Name": "Panel member",
+                  "Value": "2"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000071",
+              "_type": "SingleResultPoint",
+              "Property": "Odour rating",
+              "Value": 3.0,
+              "BusinessKeys": [
+                {
+                  "Name": "Panel member",
+                  "Value": "3"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000072",
+              "_type": "SingleResultPoint",
+              "Property": "Odour rating",
+              "Value": 2.5,
+              "BusinessKeys": [
+                {
+                  "Name": "Panel member",
+                  "Value": "4"
+                }
+              ]
+            },
+            {
+              "_id": "01917fb1-6d60-8abc-8abc-000000000073",
+              "_type": "SingleResultPoint",
+              "Property": "Odour rating",
+              "Value": 4.5,
+              "BusinessKeys": [
+                {
+                  "Name": "Panel member",
+                  "Value": "5"
+                }
+              ],
+              "Comment": "Excluded by laboratory: deviation > 1 from mean"
+            }
+          ]
+        }
+      ],
+      "ReportedProperties": [
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000103",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Variable/Quantitative",
+          "Property": "Odour rating final",
+          "Value": 2.75,
+          "Aggregation": "Arithmetic mean",
+          "SingleResultIDs": [
+            "01917fb1-6d60-8abc-8abc-000000000069",
+            "01917fb1-6d60-8abc-8abc-000000000070",
+            "01917fb1-6d60-8abc-8abc-000000000071",
+            "01917fb1-6d60-8abc-8abc-000000000072"
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000074",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Amine-like"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000075",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Aromatic"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000076",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": true,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Chemical"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000077",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Chlorine-like"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000078",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Vinegar"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000079",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Faecal"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000080",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Fatty"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000081",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Fruity"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000082",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Rubber-like"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000083",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Woody"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000084",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Earthy"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000085",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": true,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Plastic"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000086",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Leather"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000087",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Solvent"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000088",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Musty"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000089",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Phenolic"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000090",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Rancid"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000091",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Sour"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000092",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Sulphurous"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000093",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Soapy"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000094",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Pungent"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000095",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Sweet"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000096",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Technical"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000097",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Burnt"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        },
+        {
+          "_id": "01917fb1-6d60-8abc-8abc-000000000098",
+          "_type": "ConsolidatedCharacteristicValue",
+          "CriterionType": "Attribute/Qualitative",
+          "Property": "Odour pole present",
+          "Value": false,
+          "Aggregation": "Panel consensus",
+          "BusinessKeys": [
+            {
+              "Name": "Odour pole",
+              "Value": "Spicy"
+            },
+            {
+              "Name": "Odour pole list",
+              "Value": "OEM01"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "TestingCenters": [
+    {
+      "_id": "01917fb1-6d60-8abc-8abc-000000000003",
+      "_type": "TestingCenter",
+      "Location": {
+        "_id": "01917fb1-6d60-8abc-8abc-000000000108",
+        "_type": "Location",
+        "Name": "Example Test Laboratory",
+        "Identification": [
+          {
+            "Type": "Example Identification Type",
+            "Identifier": "00012"
+          }
+        ]
+      },
+      "TestingManager": {
+        "_id": "01917fb1-6d60-8abc-8abc-000000000109",
+        "_type": "Person",
+        "FirstName": "John",
+        "LastName": "Doe",
+        "EMail": "john.doe@testlab.example"
+      }
+    }
+  ]
+}
